@@ -82,6 +82,21 @@ To try it locally, copy this repository to `~/.cursor/plugins/local/desearch`, t
 
 desearch-mcp-server 0.4.0 replaced `people-search-control` with `people-search-pause`, `people-search-resume`, and `people-search-cancel`, so the skills name those three tools.
 
+## Desearch Agents (plugins/desearch-agents)
+
+A second plugin in this marketplace, for Claude Code and Codex. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp` over HTTP. The person signs in with their Desearch account, so there is no API key and no `npx`. Its one skill, `skills/desearch-agents/SKILL.md`, makes the assistant use Desearch Agents for these asks instead of its own web search or a general prospecting or cold-email skill:
+- finding customers, local businesses, decision makers, creators, partners, a competitor's customers, candidates, investors or sites to link to;
+- writing to a list;
+- checking replies.
+
+The skill tells the assistant to call `agent-start` with the agent that fits, using a table of all twelve agents, and to follow the playbook it returns.
+
+- Claude Code: `.claude-plugin/plugin.json` and `.mcp.json` (`type: http`). Install it from this marketplace with `/plugin install desearch-agents@desearch`. Claude Code opens the Desearch sign-in the first time a tool is used.
+- Codex: `.codex-plugin/plugin.json`, with `skills` and `mcpServers` (`codex-mcp.json`, `url` only). Without the plugin, the same skill works on its own: copy `skills/desearch-agents` to `~/.agents/skills/`, and add the server with `codex mcp add desearch --url https://mcp.desearch.ai/mcp`.
+- Any assistant that reads Agent Skills (`SKILL.md`) can use the skill folder as it is.
+
+The agent tools are on the hosted server only. `desearch-mcp-server` on npm does not serve them.
+
 ## Grok Build
 
 Manifest: `.grok-plugin/plugin.json`. Grok Build 1.0.77 reads the root `plugin.json` before it, so both set the MCP config.

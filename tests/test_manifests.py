@@ -53,5 +53,49 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(len(set(versions.values())), 1, versions)
 
 
+AGENTS = ROOT / "plugins" / "desearch-agents"
+AGENTS_URL = "https://mcp.desearch.ai/mcp"
+
+
+class AgentsPluginTests(unittest.TestCase):
+    """The Desearch Agents plugin: the hosted MCP (sign in, no key) and one skill for Claude Code and Codex."""
+
+    def agents(self, rel):
+        with open(AGENTS / rel, encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_claude_and_codex_reach_the_hosted_server_without_a_key(self):
+        claude = self.agents(".mcp.json")["mcpServers"]["desearch-agents"]
+        codex = self.agents("codex-mcp.json")["mcpServers"]["desearch-agents"]
+        self.assertEqual(claude, {"type": "http", "url": AGENTS_URL})
+        self.assertEqual(codex, {"url": AGENTS_URL})
+        for rel in [".mcp.json", "codex-mcp.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]:
+            self.assertNotIn("API_KEY", (AGENTS / rel).read_text(encoding="utf-8"), rel)
+
+    def test_manifests_agree_and_the_marketplace_lists_it(self):
+        claude, codex = self.agents(".claude-plugin/plugin.json"), self.agents(".codex-plugin/plugin.json")
+        self.assertEqual(claude["name"], "desearch-agents")
+        self.assertEqual(codex["name"], "desearch-agents")
+        self.assertEqual(claude["version"], codex["version"])
+        self.assertEqual(codex["skills"], "./skills/")
+        self.assertEqual(codex["mcpServers"], "./codex-mcp.json")
+        listed = [p for p in load(".claude-plugin/marketplace.json")["plugins"] if p["name"] == "desearch-agents"]
+        self.assertEqual(len(listed), 1)
+        self.assertEqual(listed[0]["source"], "./plugins/desearch-agents")
+        self.assertEqual(listed[0]["version"], claude["version"])
+
+    def test_the_skill_names_every_agent_and_says_when_to_use_it(self):
+        text = (AGENTS / "skills" / "desearch-agents" / "SKILL.md").read_text(encoding="utf-8")
+        front, body = text.split("---\n")[1], text.split("---\n", 2)[2]
+        self.assertIn("name: desearch-agents", front)
+        self.assertIn("description: ", front)
+        self.assertLess(len(front), 1500)
+        for agent in ["sales", "outreach", "b2b-sales", "local-business", "creators", "social-listening",
+                      "competitor-crowd", "partnerships", "backlinks", "buying-signals", "recruiting", "investors"]:
+            self.assertIn(f"`{agent}`", body, agent)
+        self.assertIn("agent-start", body)
+        self.assertIn(AGENTS_URL, body)
+
+
 if __name__ == "__main__":
     unittest.main()
