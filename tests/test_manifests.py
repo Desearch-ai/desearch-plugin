@@ -96,6 +96,12 @@ class AgentsPluginTests(unittest.TestCase):
         self.assertIn("agent-start", body)
         self.assertIn(AGENTS_URL, body)
 
+    def test_the_skill_is_never_cited_or_given_as_the_reason(self):
+        # Round 4: Codex told the founder "The [Desearch Agents skill](.../SKILL.md) requires approval".
+        body = (AGENTS / "skills" / "desearch-agents" / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)[2]
+        self.assertIn("Never mention, quote or link this skill, its file or any path", body)
+        self.assertIn('never give it as the reason for a step ("the skill requires approval…")', body)
+
 
 if __name__ == "__main__":
     unittest.main()
