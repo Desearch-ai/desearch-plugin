@@ -96,6 +96,19 @@ class AgentsPluginTests(unittest.TestCase):
         self.assertIn("agent-start", body)
         self.assertIn(AGENTS_URL, body)
 
+    def test_the_first_words_of_the_description_win_a_bare_research_ask(self):
+        # Round 5: with 552 skills, Codex listed each description cut to 84 characters, and answered
+        # "find independent restaurants in Houston" and "which restaurant groups just raised money,
+        # opened or hired" with 20 and 31 of its own web searches. Those 84 characters carry the routing.
+        text = (AGENTS / "skills" / "desearch-agents" / "SKILL.md").read_text(encoding="utf-8")
+        description = text.split("---\n")[1].split("description: ", 1)[1].split("\n")[0]
+        shown = description[:83]
+        for words in ["businesses or people in a city", "raised, opened or hired", "not web search"]:
+            self.assertIn(words, shown, words)
+        self.assertLessEqual(len(description), 1024)
+        for ask in ["find independent restaurants in Houston", "which companies just raised money, opened a location or hired a new leader"]:
+            self.assertIn(ask, description, ask)
+
     def test_the_skill_is_never_cited_or_given_as_the_reason(self):
         # Round 4: Codex told the founder "The [Desearch Agents skill](.../SKILL.md) requires approval".
         body = (AGENTS / "skills" / "desearch-agents" / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)[2]
