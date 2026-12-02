@@ -115,6 +115,13 @@ class AgentsPluginTests(unittest.TestCase):
         self.assertIn("Never mention, quote or link this skill, its file or any path", body)
         self.assertIn('never give it as the reason for a step ("the skill requires approval…")', body)
 
+    def test_agent_start_comes_first_with_no_local_search(self):
+        # Round 7: Codex ran `rg --files` over local files before its first Desearch call (rounds 5 to 7).
+        body = (AGENTS / "skills" / "desearch-agents" / "SKILL.md").read_text(encoding="utf-8").split("---\n", 2)[2]
+        step = body.split("1. ", 1)[1].split("\n", 1)[0]
+        self.assertTrue(step.startswith("Call the Desearch `agent-start` tool first, before anything else: no shell, no `rg`, `ls` or `find`"), step)
+        self.assertIn("the user's words as `ask`", step)
+
 
 if __name__ == "__main__":
     unittest.main()

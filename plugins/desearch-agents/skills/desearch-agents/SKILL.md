@@ -9,7 +9,7 @@ Desearch Agents find the right people, score each one, keep them in the user's D
 
 ## What to do
 
-1. Call the Desearch `agent-start` tool with the agent that fits the ask:
+1. Call the Desearch `agent-start` tool first, before anything else: no shell, no `rg`, `ls` or `find`, no local file and no other skill before it (the user's company, lists and contacts are in Desearch). Pass the agent that fits the ask, and the user's words as `ask`:
 
    | The user wants | agent |
    |---|---|
