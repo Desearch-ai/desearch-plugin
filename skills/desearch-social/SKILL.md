@@ -7,7 +7,7 @@ description: Read public YouTube, Reddit, Threads, TikTok, Facebook, and Instagr
 
 Six tools read public social data, one per platform: `youtube`, `reddit`, `threads`, `tiktok`, `facebook`, and `instagram`. Each takes an `action` that picks one public route, plus that action's arguments. A missing argument, or one the action does not take, is refused before any request with a message that lists what the action takes, so read the message and call again. They only read: they do not post, comment, follow, or change an account.
 
-The plugin launches `npx -y desearch-mcp-server@0.9.0`, which registers these tools. To find people or creators who match a description, use the `desearch-people-search` skill instead. For X posts, use `x-search` and the other X tools.
+The plugin launches `npx -y desearch-mcp-server@0.13.0`, which registers these tools. To find people or creators who match a description, use the `desearch-people-search` skill instead. For X posts, use `x-search` and the other X tools.
 
 ## Billing
 
@@ -62,7 +62,7 @@ The `threads` tool has no `cursor` argument.
 ## TikTok, Facebook, and Instagram
 
 - `tiktok`: `search` (`query`; `count`, `sort`, `cursor`), `post` (`id`), `profile` (`username`), `profile_posts` (`username`; `count`, `cursor`), `comments` (`video_id`; `count`, `cursor`), `hashtag` (`tag`; `count`, `cursor`), `trending` (`region`, `count`; one page).
-- `facebook`: `search` (`query`) and `hashtag` (`tag`) return Meta Ad Library ads, not organic posts; `post` (`id`), `profile` (`profile_id`), `profile_posts` (`profile_id`), `comments` (`post_id`). List actions take `count` and `cursor`.
+- `facebook`: `search` (`query`; optional `sort`: `impressions`, the default, most seen first, or `recent`, recently started ads first) and `hashtag` (`tag`) return Meta Ad Library ads, not organic posts; `post` (`id`), `profile` (`profile_id`), `profile_posts` (`profile_id`), `comments` (`post_id`). List actions take `count` and `cursor`.
 - `instagram`: `search` (`query`; `count`; profiles, one page), `media` (`id`: shortcode, numeric ID, or URL), `profile` (`username`), `profile_posts` (`username`), `comments` (`shortcode` from the post URL), `hashtag` (`tag`). List actions take `count` and `cursor`.
 
 `count` (1 to 100) is a maximum on these three; one page may hold fewer.

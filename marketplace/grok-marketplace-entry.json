@@ -1,11 +1,11 @@
 {
   "name": "desearch",
-  "description": "Desearch MCP server and skills for AI agents: AI search, X search and web search, the Search API, page extraction, X data tools, public YouTube (with transcripts), Reddit, Threads, TikTok, Facebook, and Instagram data, People Search for finding people and creators on X, YouTube, LinkedIn, and TikTok, and Company Search for finding companies with their public contacts and leaders (39 tools). Bring your own Desearch API key from console.desearch.ai.",
+  "description": "Desearch MCP server and skills for AI agents: AI search, X search and web search, the Search API, page extraction, X data tools, public YouTube (with transcripts), Reddit, Threads, TikTok, Facebook, and Instagram data, People Search for finding people and creators on X, YouTube, LinkedIn, and TikTok, Company Search for finding companies with their public contacts and leaders, Monitors that rerun a search on a schedule and keep only the new matching items, and a free balance check (52 tools). Bring your own Desearch API key from console.desearch.ai.",
   "category": "development",
   "source": {
     "source": "url",
     "url": "https://github.com/Desearch-ai/desearch-plugin.git",
-    "sha": "277affcb9c386fe4f1c928b2fe605df12191c96b"
+    "sha": "4034348b355afd0324af8ab5f2316cfd26d8aeab"
   },
   "homepage": "https://www.desearch.ai",
   "keywords": ["desearch", "bittensor subnet 22"],
