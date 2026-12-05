@@ -86,7 +86,7 @@ desearch-mcp-server 0.4.0 replaced `people-search-control` with `people-search-p
 
 ## Desearch Agents (plugins/desearch-agents)
 
-A second plugin in this marketplace, for Claude Code and Codex. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp` over HTTP. The person signs in with their Desearch account, so there is no API key and no `npx`. Its one skill, `skills/desearch-agents/SKILL.md`, makes the assistant use Desearch Agents for these asks instead of its own web search or a general prospecting or cold-email skill:
+A second plugin in this marketplace, for Claude Code and Codex. Desearch Agents is in beta. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp` over HTTP. The person signs in with their Desearch account, so there is no API key and no `npx`. Its one skill, `skills/desearch-agents/SKILL.md`, makes the assistant use Desearch Agents for these asks instead of its own web search or a general prospecting or cold-email skill:
 - finding customers, local businesses, decision makers, creators, partners, a competitor's customers, candidates, investors or sites to link to;
 - writing to a list;
 - checking replies.

@@ -1,7 +1,7 @@
 {
   "name": "desearch-agents",
   "version": "0.1.0",
-  "description": "Find customers, candidates, investors, partners or creators and write to them with Desearch Agents. Use when Codex needs to find people or companies to reach, write to a list, or check replies.",
+  "description": "Desearch Agents (beta): find customers, candidates, investors, partners or creators and write to them with Desearch Agents. Use when Codex needs to find people or companies to reach, write to a list, or check replies.",
   "author": {
     "name": "Desearch AI",
     "url": "https://www.desearch.ai"
@@ -14,8 +14,8 @@
   "mcpServers": "./codex-mcp.json",
   "interface": {
     "displayName": "Desearch Agents",
-    "shortDescription": "Find people to reach and write to them",
-    "longDescription": "Desearch Agents find the right people (customers, local businesses, decision makers, creators, partners, candidates, investors), score each one, keep them in your Desearch Contacts, write to them from your own accounts after your yes, and bring back every answer. Sign in with your Desearch account; there is no API key.",
+    "shortDescription": "Find people to reach and write to them (beta)",
+    "longDescription": "Desearch Agents (beta) find the right people (customers, local businesses, decision makers, creators, partners, candidates, investors), score each one, keep them in your Desearch Contacts, write to them from your own accounts after your yes, and bring back every answer. Sign in with your Desearch account; there is no API key.",
     "developerName": "Desearch AI",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],

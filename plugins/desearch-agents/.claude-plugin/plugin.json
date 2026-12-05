@@ -2,7 +2,7 @@
   "name": "desearch-agents",
   "displayName": "Desearch Agents",
   "version": "0.1.0",
-  "description": "Agents that find customers, candidates, investors, partners or creators, score each one, write to them from your own accounts after your yes, and bring back the replies. Sign in with Desearch, no API key.",
+  "description": "Desearch Agents (beta): agents that find customers, candidates, investors, partners or creators, score each one, write to them from your own accounts after your yes, and bring back the replies. Sign in with Desearch, no API key.",
   "author": {
     "name": "Desearch AI",
     "url": "https://www.desearch.ai"
