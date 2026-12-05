@@ -8,6 +8,6 @@
     "sha": "4034348b355afd0324af8ab5f2316cfd26d8aeab"
   },
   "homepage": "https://www.desearch.ai",
-  "keywords": ["desearch", "bittensor subnet 22"],
+  "keywords": ["desearch", "search", "mcp"],
   "domains": ["desearch.ai", "www.desearch.ai", "console.desearch.ai", "mcp.desearch.ai"]
 }
