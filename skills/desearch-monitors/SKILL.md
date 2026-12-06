@@ -7,7 +7,7 @@ description: Watch a topic, brand, account, hashtag, or advertiser over time wit
 
 A monitor is a search that reruns on a schedule. Each run searches its sources inside a window that starts where the previous run ended, or reads the newest posts of each watched account and hashtag. It drops everything the monitor has already seen and screens the new items with an AI classifier: `relevant` (is it about what the query watches), `new_info` (is it news rather than an evergreen page), and one yes/no question per criterion. An item's `score` is the lowest of `relevant` and the criteria, times 100, and the item is kept at `min_score` (API default 60; 0 keeps every new post). Read kept items with `monitor-items` or `monitor-run`; with a webhook they are also sent to it. Public data only.
 
-The plugin launches `npx -y desearch-mcp-server@0.13.0`, which registers the twelve tools below and `balance`. For a one-time question, use a search tool instead (`search-api`, `x-search`, `ai-search`, or the `desearch-social` skill): a monitor keeps running, and billing each run, until it is paused or deleted.
+The plugin launches `npx -y desearch-mcp-server@0.14.0`, which registers the twelve tools below and `balance`. For a one-time question, use a search tool instead (`search-api`, `x-search`, `ai-search`, or the `desearch-social` skill): a monitor keeps running, and billing each run, until it is paused or deleted.
 
 ## Billing
 
