@@ -109,8 +109,7 @@ Export the key in your environment, then install:
 
 ```bash
 export DESEARCH_API_KEY=...
-grok plugin marketplace add Desearch-ai/desearch-plugin
-grok plugin install desearch --trust
+grok plugin install Desearch-ai/desearch-plugin --trust
 ```
 
 Grok Build expands `${VAR}` and `${VAR:-default}` in the server command, args, env, url, and headers.
