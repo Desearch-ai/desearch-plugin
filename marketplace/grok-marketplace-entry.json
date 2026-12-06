@@ -5,7 +5,7 @@
   "source": {
     "source": "url",
     "url": "https://github.com/Desearch-ai/desearch-plugin.git",
-    "sha": "4034348b355afd0324af8ab5f2316cfd26d8aeab"
+    "sha": "793f2034dc660f2ebbe36be15cb192320b3743c6"
   },
   "homepage": "https://www.desearch.ai",
   "keywords": ["desearch", "search", "mcp"],
