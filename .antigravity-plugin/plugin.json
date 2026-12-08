@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "desearch",
+  "displayName": "Desearch",
+  "version": "0.7.0",
+  "description": "Search the web and public social data, extract pages, discover people and companies, and monitor topics with the hosted Desearch MCP server.",
+  "logo": "assets/antigravity-logo.png",
+  "suggestedPrompts": [
+    "Find the official MCP authentication guide and cite the sources.",
+    "Extract the main text from https://modelcontextprotocol.io and summarize it.",
+    "Find recent public X posts about Model Context Protocol and link to the sources."
+  ],
+  "author": {
+    "name": "Desearch AI",
+    "url": "https://www.desearch.ai"
+  },
+  "homepage": "https://desearch.ai",
+  "repository": "https://github.com/Desearch-ai/desearch-plugin",
+  "license": "MIT",
+  "keywords": [
+    "desearch",
+    "search",
+    "research",
+    "web",
+    "mcp"
+  ]
+}

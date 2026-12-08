@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "desearch": {
+      "serverUrl": "https://mcp.desearch.ai/mcp",
+      "headers": {
+        "x-api-key": "${DESEARCH_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "DESEARCH_API_KEY",
+          "title": "Desearch API key",
+          "description": "Your Desearch API key. Search requests use your Desearch balance.",
+          "link": "https://console.desearch.ai/api-keys",
+          "secret": true
+        }
+      ]
+    }
+  }
+}
