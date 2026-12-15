@@ -4,9 +4,22 @@ Search the web and public X posts, extract pages, and cite the results using hos
 
 ## Install the draft
 
-You need the [Antigravity CLI](https://antigravity.google/docs/cli/) with plugin support, a Desearch account, and access to `https://mcp.desearch.ai/mcp`. Use Git for a GitHub checkout or `tar` for the review archive. Desearch calls use your account balance. See [pricing](https://desearch.ai/pricing).
+You need the [Antigravity CLI](https://antigravity.google/docs/cli/) with plugin support and `unzip` for the review archive. Desearch requests require an account and access to `https://mcp.desearch.ai/mcp`. See [Desearch pricing](https://desearch.ai/pricing).
 
-The [draft branch on GitHub](https://github.com/Desearch-ai/desearch-plugin/tree/feat/antigravity-plugin) is the source for draft revisions. If the commit you want to test is available there, set `DESEARCH_PLUGIN_REVISION` to its full SHA, then run:
+From a clean directory containing the supplied `desearch-antigravity.zip`:
+
+```sh
+mkdir desearch-antigravity
+unzip desearch-antigravity.zip -d desearch-antigravity
+agy plugin install ./desearch-antigravity
+agy plugin list --json
+```
+
+The plugin list should show Desearch enabled with one bundled MCP server and five skills.
+
+## Check out a draft commit from GitHub
+
+The [Antigravity draft branch](https://github.com/Desearch-ai/desearch-plugin/tree/feat/antigravity-plugin) is separate from the [plugin on main](https://github.com/Desearch-ai/desearch-plugin/tree/main). When the draft commit you want to test is available on GitHub, set `DESEARCH_PLUGIN_REVISION` to its full SHA:
 
 ```sh
 git clone --no-checkout https://github.com/Desearch-ai/desearch-plugin.git
@@ -16,22 +29,11 @@ agy plugin install .
 agy plugin list --json
 ```
 
-For the supplied `desearch-antigravity.tar.gz` archive, run from the directory containing it:
-
-```sh
-mkdir desearch-antigravity
-tar -xzf desearch-antigravity.tar.gz -C desearch-antigravity
-agy plugin install ./desearch-antigravity
-agy plugin list --json
-```
-
-Desearch should appear with one MCP server and five skills.
-
 ## Connect Desearch
 
-Open `/plugin` in the Antigravity CLI and expand Desearch under **Installed**. If it offers **Sign in**, select it. If `/mcp` shows **Auth Needed** for Desearch, you can choose **Authenticate** there. Follow the browser and CLI prompts. Use `/mcp` to check the connection and select **Restart** if you need to reload it.
+Browser sign-in, connection, and restart for Desearch are pending validation in Antigravity. The CLI's install message points to **Sign in** under `/plugin` when supported. Google's [MCP guide](https://antigravity.google/docs/mcp/) describes **Authenticate** and **Restart** under `/mcp`.
 
-If browser sign-in is unavailable, use a [Desearch API key](https://console.desearch.ai/api-keys) in your private Antigravity configuration:
+The following [Desearch API key](https://console.desearch.ai/api-keys) fallback has been checked for local configuration. A live connection is pending validation.
 
 1. Run `agy mcp disable desearch_desearch` to disable the bundled connection while keeping the plugin's skills.
 2. In `~/.gemini/config/mcp_config.json`, add the following entry inside the existing `mcpServers` object. Use `{"mcpServers": {}}` as the starting file if it does not exist. Replace the placeholder in that file and restrict its permissions to your OS user.

@@ -1,6 +1,6 @@
 # Desearch plugin
 
-Plugin bundle for Claude Code, Cursor, and Grok Build. It loads the npm package `desearch-mcp-server`. The tools call Desearch for X search, web search, the Search API, page extraction, X trends, public YouTube (videos, transcripts, comments, channels), Reddit, Threads, TikTok, Facebook, and Instagram data, People Search (finding people and creators on X, YouTube, LinkedIn, and TikTok), Company Search (finding companies, or enriching domains you have, with their public contacts and leaders), and Monitors (a search that reruns on a schedule and keeps only the new items that match). A free `balance` tool reads what the account can still spend. This repository is the plugin root. It does not publish the server.
+The Desearch plugin for Claude Code, Cursor, and Grok Build uses the local `desearch-mcp-server` npm package. Its tools cover X search, web search, the Search API, page extraction, X trends, and public data from YouTube, Reddit, Threads, TikTok, Facebook, and Instagram. It also supports People Search, Company Search, scheduled Monitors, and a free balance check. The separate [Antigravity draft](.antigravity-plugin/README.md) uses hosted Desearch MCP.
 
 ## Requirements for the local server
 
@@ -70,7 +70,7 @@ To try it locally, copy this repository to `~/.cursor/plugins/local/desearch`, t
 
 ## Skills
 
-[`skills/desearch/SKILL.md`](skills/desearch/SKILL.md) routes requests using the tools and schemas exposed by the connected Desearch server. Use `search-api` for ranked web results and cited summaries, `extract` for a known URL, and `x-search` for public X posts when those tools are available. See the [Antigravity guide](.antigravity-plugin/README.md) for the draft hosted plugin.
+[`skills/desearch/SKILL.md`](skills/desearch/SKILL.md) routes by the tools and schemas the connected server exposes. When available, use `search-api` for ranked web results and cited summaries, `extract` for a known URL, and `x-search` for public X posts.
 
 `skills/desearch-people-search/SKILL.md` covers the seven People Search tools: `people-search` (billed), `people-search-status`, `people-search-pause`, `people-search-resume`, `people-search-cancel`, `people-search-tasks`, and `people-profiles`. It tells the agent to check the profiles library first, confirm the reservation with the user, send an `idempotency_key`, and poll status with the returned cursor. Prices and per-search minimums are listed in the skill.
 

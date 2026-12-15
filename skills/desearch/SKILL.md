@@ -5,7 +5,7 @@ description: Choose which Desearch MCP tool to call. Use when the task needs web
 
 # Desearch
 
-Use the Desearch tools exposed in the current session. Antigravity connects to hosted Desearch MCP over HTTPS. Claude Code, Cursor, and Grok Build can use the local server bundled with the plugin. The available tools and arguments depend on the connection. Check the host's MCP tool list and use the schema it shows. If Desearch is disconnected, follow that host's setup instructions before trying again.
+Use the Desearch tools exposed in the current session. The Antigravity draft is configured for hosted Desearch MCP over HTTPS. Claude Code, Cursor, and Grok Build use the locally configured Desearch MCP server. The available tools and arguments depend on the connection. Check the host's MCP tool list and use the schema it shows. If Desearch is disconnected, follow that host's setup instructions before trying again.
 
 - For web pages, use `search-api` for ranked results and an optional cited answer, or `web-search` for links and snippets. For a known URL, use `extract` or `fetch`, whichever is available. Check the returned page text before citing specific claims.
 - For public X posts, use `x-search`. When the user asks for web and X sources, search them separately and cite the actual pages and posts.
