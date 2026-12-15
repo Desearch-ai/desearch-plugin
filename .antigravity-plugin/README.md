@@ -33,10 +33,20 @@ agy plugin list --json
 
 Browser sign-in, connection, and restart for Desearch are pending validation in Antigravity. The CLI's install message points to **Sign in** under `/plugin` when supported. Google's [MCP guide](https://antigravity.google/docs/mcp/) describes **Authenticate** and **Restart** under `/mcp`.
 
-The following [Desearch API key](https://console.desearch.ai/api-keys) fallback has been checked for local configuration. A live connection is pending validation.
+### Use an API key instead
 
-1. Run `agy mcp disable desearch_desearch` to disable the bundled connection while keeping the plugin's skills.
+The [Desearch API key](https://console.desearch.ai/api-keys) path uses a separate Antigravity MCP registration. Two-origin discovery and live key authentication are pending validation. Uninstall the plugin before switching. This removes the five bundled skills until you reinstall it.
+
+1. Exit running Antigravity CLI sessions for this profile. From a shell, uninstall the plugin and check that Desearch is absent from both lists. Resolve any other Desearch registration before continuing.
+
+   ```sh
+   agy plugin uninstall desearch
+   agy plugin list --json
+   agy mcp list
+   ```
+
 2. In `~/.gemini/config/mcp_config.json`, add the following entry inside the existing `mcpServers` object. Use `{"mcpServers": {}}` as the starting file if it does not exist. Replace the placeholder in that file and restrict its permissions to your OS user.
+
    ```json
    "desearch-key": {
      "serverUrl": "https://mcp.desearch.ai/mcp",
@@ -45,7 +55,17 @@ The following [Desearch API key](https://console.desearch.ai/api-keys) fallback 
      }
    }
    ```
-3. Reopen `/mcp` and check that only the key-based Desearch connection is active. To switch back, run `agy mcp remove desearch-key`, then `agy mcp enable desearch_desearch`.
+
+3. Open a new CLI session and check `/mcp` for the key-based Desearch connection.
+
+To restore the bundled connection and skills, exit the CLI and remove the key-based registration first:
+
+```sh
+agy mcp remove desearch-key
+agy mcp list
+```
+
+After the key-based entry is gone, reinstall from the previously unpacked archive with `agy plugin install ./desearch-antigravity` and check the plugin list. Open a new CLI session before connecting.
 
 If calls fail, check which connection is enabled, reconnect or verify the key in the Desearch Console, and try again. Keep keys and sign-in codes out of prompts, tracked files, and support messages. See the [Antigravity MCP guide](https://antigravity.google/docs/mcp/) and the [Desearch MCP guide](https://www.desearch.ai/docs/guide/sdk/mcp).
 
