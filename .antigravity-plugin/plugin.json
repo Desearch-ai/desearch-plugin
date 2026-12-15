@@ -3,12 +3,12 @@
   "name": "desearch",
   "displayName": "Desearch",
   "version": "0.7.0",
-  "description": "Search the web and public social data, extract pages, discover people and companies, and monitor topics with the hosted Desearch MCP server.",
+  "description": "Search the web and public X posts, extract pages, and cite sources using hosted Desearch MCP.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
-    "Find the official MCP authentication guide and cite the sources.",
-    "Extract the main text from https://modelcontextprotocol.io and summarize it.",
-    "Find recent public X posts about Model Context Protocol and link to the sources."
+    "Use Desearch to find the official MCP authorization specification. Summarize how clients discover authorization servers and cite the specification.",
+    "Use Desearch to extract https://modelcontextprotocol.io/docs/getting-started/intro and summarize what MCP connects. Cite the page.",
+    "Find three public X posts about Model Context Protocol with Desearch. Link to each post and summarize what it says."
   ],
   "author": {
     "name": "Desearch AI",

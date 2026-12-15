@@ -14,15 +14,14 @@ def launcher_pin():
 
 
 class PinTests(unittest.TestCase):
-    """The README and every skill name the server version the launcher starts."""
+    def test_readme_names_the_launched_version(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(set(PIN.findall(readme)), {launcher_pin()})
 
-    def test_docs_name_the_launched_version(self):
-        pin = launcher_pin()
-        docs = [ROOT / "README.md"] + sorted((ROOT / "skills").glob("*/SKILL.md"))
-        for path in docs:
-            with self.subTest(doc=str(path.relative_to(ROOT))):
-                found = set(PIN.findall(path.read_text(encoding="utf-8")))
-                self.assertEqual(found, {pin})
+    def test_shared_skills_do_not_pin_a_local_launcher(self):
+        for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+            with self.subTest(skill=path.parent.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), PIN)
 
     def test_each_skill_folder_matches_its_name(self):
         for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
