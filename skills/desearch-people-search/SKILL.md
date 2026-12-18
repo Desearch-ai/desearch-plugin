@@ -11,21 +11,14 @@ The eight tools below are on the hosted Desearch MCP server (`https://mcp.desear
 
 ## Billing
 
-`people-search` is the only billed People Search tool. It reserves `count` people at the platform's price (`reserved_cost_usd` in the response). When the search ends the user pays only for the qualified people it delivered, with a minimum per search that finds anyone. The rest of the reservation is returned automatically. A search that finds no one is free.
-
-| Platform | Finds | Price | Minimum billed per search that finds anyone |
-|----------|-------|-------|---------------------------------------------|
-| `x` | X profiles | $0.04 per profile | 5 profiles |
-| `youtube` | YouTube creators | $0.05 per creator | 3 creators |
-| `linkedin` | LinkedIn members | $0.05 per profile | 2 profiles |
-| `tiktok` | TikTok creators | $0.05 per creator | 2 creators |
+`people-search` is the only billed People Search tool. It reserves `count` people at the platform's price per person; the amount held is `reserved_cost_usd` in the response. When the search ends the user pays only for the qualified people it delivered, with a minimum of 1 person per search that finds anyone. The rest of the reservation is returned automatically. A search that finds no one is free. The price per person for each platform is on https://desearch.ai/pricing.
 
 Status, results, task control, the task list, the profiles library, and exports are free. The task's `reserved_cost_usd` and `final_cost_usd` are the amounts that count.
 
 ## Workflow
 
 1. **Check what the user already has.** Call `people-profiles` for the platform (with `q` or filters) when the user may have searched for these people before. It is free and does not start a search.
-2. **Confirm before spending.** Tell the user the platform, `count`, and the maximum reservation (`count` times the price above). Call `people-search` only when the user asks for a new search.
+2. **Confirm before spending.** Tell the user the platform and `count`, and that the price per person is on https://desearch.ai/pricing. After the call, report the `reserved_cost_usd` the search holds. Call `people-search` only when the user asks for a new search.
 3. **Start once.** Call `people-search` one time with a new `idempotency_key` (for example a UUID). If the call fails or times out, retry with the same `idempotency_key`; the API returns the first task instead of starting and charging a second search. Keep the returned `task_id`.
 4. **Poll.** The search usually takes 1 to 5 minutes. Call `people-search-status` with the `task_id` every 15 to 30 seconds. People appear while it runs. Pass the returned `next_cursor` as `cursor` to get only the people found since the previous call. Each response has a `next` hint that says what to do.
 5. **Finish.** The search is done when `done` is true (`status` is `completed`, `partial`, `failed`, `cancelled`, or `expired`) and `has_more` is false. Report `final_cost_usd` with the results.
