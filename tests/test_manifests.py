@@ -55,6 +55,19 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(len(set(versions.values())), 1, versions)
 
 
+class AntigravityTests(unittest.TestCase):
+    """Antigravity reads .antigravity-plugin/plugin.json and mcp_config.json only."""
+
+    def test_version_matches_the_other_manifests(self):
+        self.assertEqual(load(".antigravity-plugin/plugin.json")["version"], load("plugin.json")["version"])
+
+    def test_one_keyless_hosted_server(self):
+        self.assertEqual(load("mcp_config.json"), {"mcpServers": {"desearch": {"serverUrl": "https://mcp.desearch.ai/mcp"}}})
+
+    def test_logo_is_bundled(self):
+        self.assertTrue((ROOT / load(".antigravity-plugin/plugin.json")["logo"]).is_file())
+
+
 AGENTS = ROOT / "plugins" / "desearch-agents"
 AGENTS_URL = "https://mcp.desearch.ai/mcp"
 
