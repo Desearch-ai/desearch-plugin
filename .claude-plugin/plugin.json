@@ -1,8 +1,8 @@
 {
   "name": "desearch",
   "displayName": "Desearch",
-  "version": "0.5.2",
-  "description": "Desearch, made by Desearch (desearch.ai), connects Claude to the hosted Desearch MCP server for web search, X posts and trends, page reading, public YouTube, Reddit, Threads, TikTok, Facebook and Instagram data, People Search, Company Search and Monitors. Sign in with your Desearch account; nothing runs on your machine.",
+  "version": "0.5.3",
+  "description": "Desearch, made by Desearch (desearch.ai), connects Claude to the hosted Desearch MCP server for Web Search, Extract (a public web page as text), People Search and Company Search. Sign in with your Desearch account; nothing runs on your machine.",
   "author": {
     "name": "Desearch",
     "url": "https://desearch.ai"
@@ -13,7 +13,8 @@
   "license": "MIT",
   "keywords": [
     "desearch",
-    "x-search",
+    "web-search",
+    "extract",
     "people-search",
     "company-search",
     "mcp"
