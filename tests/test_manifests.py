@@ -62,7 +62,7 @@ class AntigravityTests(unittest.TestCase):
         self.assertEqual(load(".antigravity-plugin/plugin.json")["version"], load("plugin.json")["version"])
 
     def test_one_keyless_hosted_server(self):
-        self.assertEqual(load("mcp_config.json"), {"mcpServers": {"desearch": {"serverUrl": "https://mcp.desearch.ai/mcp"}}})
+        self.assertEqual(load("mcp_config.json"), {"mcpServers": {"desearch": {"serverUrl": HOSTED_URL}}})
 
     def test_logo_is_bundled(self):
         self.assertTrue((ROOT / load(".antigravity-plugin/plugin.json")["logo"]).is_file())

@@ -90,7 +90,7 @@ The agent tools are on the hosted server only. `desearch-mcp-server` on npm does
 
 Manifest: `.antigravity-plugin/plugin.json` ([Build plugins](https://antigravity.google/docs/build-plugins)). Antigravity reads it before the root `plugin.json`.
 Logo: `assets/antigravity-logo.png`.
-MCP config: `mcp_config.json`, one server `desearch` at `https://mcp.desearch.ai/mcp` with no key in the file. Antigravity does not load `.mcp.json` or `mcp.json` from this plugin.
+MCP config: `mcp_config.json`, one server `desearch` at `https://mcp.desearch.ai/mcp/search` with no key in the file. Antigravity does not load `.mcp.json` or `mcp.json` from this plugin.
 
 ```bash
 agy plugin install https://github.com/Desearch-ai/desearch-plugin

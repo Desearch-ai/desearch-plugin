@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "desearch": {
-      "serverUrl": "https://mcp.desearch.ai/mcp"
+      "serverUrl": "https://mcp.desearch.ai/mcp/search"
     }
   }
 }

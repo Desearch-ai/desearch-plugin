@@ -2,7 +2,7 @@
 
 Search the web, read pages, and find people and companies with the hosted Desearch MCP server, and cite the sources in your answer.
 
-The plugin adds one MCP server, `desearch` at `https://mcp.desearch.ai/mcp`, and three skills:
+The plugin adds one MCP server, `desearch` at `https://mcp.desearch.ai/mcp/search`, and three skills:
 
 - `desearch`: picks the tool. `search-api` or `search` for the web, `extract` or `fetch` for one page.
 - `desearch-people-search`: finds people and creators on X, YouTube, LinkedIn, and TikTok who match a description.
@@ -59,7 +59,7 @@ You can connect with a [Desearch API key](https://console.desearch.ai/api-keys?u
 
    ```json
    "desearch-key": {
-     "serverUrl": "https://mcp.desearch.ai/mcp",
+     "serverUrl": "https://mcp.desearch.ai/mcp/search",
      "headers": {
        "x-api-key": "YOUR_DESEARCH_API_KEY"
      }
