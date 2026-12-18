@@ -10,7 +10,7 @@ SKILLS = {"desearch", "desearch-people-search", "desearch-company-search"}
 OUT = [r"\bai-search\b", r"\bx-search\b", r"\bweb-search\b", r"\bweb-links-search\b", r"\bweb-crawl\b",
        r"\bx-[a-z-]+\b", r"\bmonitor-[a-z-]+\b", r"`balance`", r"AI [Ss]earch", r"X search",
        r"[Mm]onitors?\b", r"\bnpx\b", r"desearch-mcp-server@"]
-TEXTS = ["plugin.json", ".grok-plugin/plugin.json", ".cursor-plugin/plugin.json", ".claude-plugin/plugin.json",
+TEXTS = ["plugin.json", ".antigravity-plugin/plugin.json", ".grok-plugin/plugin.json", ".cursor-plugin/plugin.json", ".claude-plugin/plugin.json",
          "marketplace/grok-marketplace-entry.json"]
 
 

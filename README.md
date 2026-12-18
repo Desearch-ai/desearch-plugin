@@ -1,6 +1,6 @@
 # Desearch plugin
 
-Plugin bundle for Claude Code, Cursor, and Grok Build. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp/search` and offers four things:
+Plugin bundle for Claude Code, Cursor, Grok Build, and Google Antigravity. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp/search` and offers four things:
 
 - **Web Search**: `search-api`, the main web search on the Desearch index, and `search`.
 - **Extract**: `extract` and `fetch` read one public page as text, markdown, or HTML.
@@ -85,6 +85,18 @@ The skill tells the assistant to call `agent-start` with the agent that fits, us
 - Any assistant that reads Agent Skills (`SKILL.md`) can use the skill folder as it is.
 
 The agent tools are on the hosted server only. `desearch-mcp-server` on npm does not serve them.
+
+## Google Antigravity
+
+Manifest: `.antigravity-plugin/plugin.json` ([Build plugins](https://antigravity.google/docs/build-plugins)). Antigravity reads it before the root `plugin.json`.
+Logo: `assets/antigravity-logo.png`.
+MCP config: `mcp_config.json`, one server `desearch` at `https://mcp.desearch.ai/mcp` with no key in the file. Antigravity does not load `.mcp.json` or `mcp.json` from this plugin.
+
+```bash
+agy plugin install https://github.com/Desearch-ai/desearch-plugin
+```
+
+Setup, the API key option, and the validation check are in [.antigravity-plugin/README.md](.antigravity-plugin/README.md).
 
 ## Grok Build
 
