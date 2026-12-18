@@ -2,11 +2,10 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "desearch": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "desearch-mcp-server@0.15.0"],
-      "env": {
-        "DESEARCH_API_KEY": "${DESEARCH_API_KEY}"
+      "type": "http",
+      "url": "https://mcp.desearch.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DESEARCH_API_KEY}"
       }
     }
   }

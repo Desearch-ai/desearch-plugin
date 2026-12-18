@@ -1,6 +1,6 @@
 {
   "name": "desearch",
-  "description": "Desearch plugin for web search with the Search API, X search, page extraction, X trends, public social data (YouTube, Reddit, Threads, TikTok, Facebook, Instagram), People Search, Company Search, Monitors, and Desearch Agents (beta) for finding people to reach and writing to them.",
+  "description": "Desearch plugins: Web Search, Extract, People Search, and Company Search, and Desearch Agents (beta) for finding people to reach and writing to them.",
   "owner": {
     "name": "Desearch AI",
     "url": "https://www.desearch.ai"
@@ -9,7 +9,7 @@
     {
       "name": "desearch",
       "source": "./",
-      "description": "Web search with the Search API, X search, page extraction, X trends, public YouTube, Reddit, Threads, TikTok, Facebook, and Instagram data, People Search for finding people and creators on X, YouTube, LinkedIn, and TikTok, Company Search for finding companies and their public contacts and leaders, and Monitors that rerun a search on a schedule and keep only the new matching items.",
+      "description": "Web Search, Extract, People Search for finding people and creators on X, YouTube, LinkedIn, and TikTok from their public profiles, and Company Search for finding companies with their public contacts and leaders.",
       "version": "0.8.0"
     },
     {
