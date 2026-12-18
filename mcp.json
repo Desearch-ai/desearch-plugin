@@ -3,7 +3,7 @@
   "mcpServers": {
     "desearch": {
       "type": "http",
-      "url": "https://mcp.desearch.ai/mcp",
+      "url": "https://mcp.desearch.ai/mcp/search",
       "headers": {
         "Authorization": "Bearer ${DESEARCH_API_KEY}"
       }

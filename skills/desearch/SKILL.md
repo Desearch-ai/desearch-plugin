@@ -7,7 +7,7 @@ description: Choose which Desearch MCP tool to call. Use when the task needs a w
 
 Pick one Desearch tool from this list. Do not call a tool that is not on it.
 
-The plugin connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp` and sends the user's Desearch API key with each request. It offers four things: Web Search, Extract, People Search, and Company Search. Web Search and Extract send read requests; they do not post, follow, delete, or change an account. People Search and Company Search start billed background jobs, and their own tools follow, pause, resume, or cancel them. For People Search, follow the `desearch-people-search` skill. For Company Search and Company Enrich, follow the `desearch-company-search` skill.
+The plugin connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp/search` and sends the user's Desearch API key with each request. It offers four things: Web Search, Extract, People Search, and Company Search. Web Search and Extract send read requests; they do not post, follow, delete, or change an account. People Search and Company Search start billed background jobs, and their own tools follow, pause, resume, or cancel them. For People Search, follow the `desearch-people-search` skill. For Company Search and Company Enrich, follow the `desearch-company-search` skill.
 
 ## Which tool
 

@@ -1,6 +1,6 @@
 # Desearch plugin
 
-Plugin bundle for Claude Code, Cursor, and Grok Build. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp` and offers four things:
+Plugin bundle for Claude Code, Cursor, and Grok Build. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp/search` and offers four things:
 
 - **Web Search**: `search-api`, the main web search on the Desearch index, and `search`.
 - **Extract**: `extract` and `fetch` read one public page as text, markdown, or HTML.
@@ -13,7 +13,7 @@ This repository is the plugin root. It does not contain the server.
 
 - A Desearch API key from [console.desearch.ai/api-keys](https://console.desearch.ai/api-keys)
 
-The MCP config sends the key to `https://mcp.desearch.ai/mcp` as `Authorization: Bearer <key>`. The bundle does not contain a key. A missing or wrong key gets `HTTP 401: Credential rejected` when a tool runs.
+The MCP config sends the key to `https://mcp.desearch.ai/mcp/search` as `Authorization: Bearer <key>`. The bundle does not contain a key. A missing or wrong key gets `HTTP 401: Credential rejected` when a tool runs.
 
 ## Data flow and privacy
 
@@ -105,7 +105,7 @@ grok plugin install Desearch-ai/desearch-plugin --trust
 grok mcp doctor
 ```
 
-`grok mcp doctor` lists `desearch (http: https://mcp.desearch.ai/mcp)` with `handshake OK`.
+`grok mcp doctor` lists `desearch (http: https://mcp.desearch.ai/mcp/search)` with `handshake OK` and `19 tools discovered`.
 
 3. To keep the key for new terminals, add the `export` line to your shell profile (for example `~/.zshrc`), then open a new terminal before you start `grok`.
 4. Start `grok` from that shell and ask for a web search. The agent calls `search-api`.

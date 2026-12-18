@@ -7,7 +7,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLAUDE_KEY = "${user_config.DESEARCH_API_KEY}"
 ENV_KEY = "${DESEARCH_API_KEY}"
-HOSTED_URL = "https://mcp.desearch.ai/mcp"
+HOSTED_URL = "https://mcp.desearch.ai/mcp/search"
 
 # Manifests read by hosts that cannot expand ${user_config.*}. Grok Build 1.0.77
 # picks the root plugin.json over .grok-plugin/plugin.json, so each one must
