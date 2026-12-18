@@ -7,7 +7,7 @@ description: Find people and creators on X, YouTube, LinkedIn, or TikTok who mat
 
 People Search returns people, not posts. Describe who you want in plain language, for example "Skincare creators who review sunscreen". Desearch searches public posts, videos, and profiles on one platform, reads each matching profile, and scores how well each person fits. Each person comes with a fit score, why they matched, their audience, and public contacts and links. Public data only.
 
-The hosted Desearch MCP server (`https://mcp.desearch.ai/mcp`, signed in with your Desearch account) lists the eight tools below. For companies rather than people, use the `desearch-company-search` skill. For web pages that match a keyword, use `search-api` instead.
+The hosted Desearch MCP server (`https://mcp.desearch.ai/mcp/search`, signed in with your Desearch account) lists the eight tools below. For companies rather than people, use the `desearch-company-search` skill. For web pages that match a keyword, use `search-api` instead.
 
 ## Billing
 
