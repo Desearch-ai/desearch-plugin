@@ -7,6 +7,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLAUDE_KEY = "${user_config.DESEARCH_API_KEY}"
 ENV_KEY = "${DESEARCH_API_KEY}"
+HOSTED_URL = "https://mcp.desearch.ai/mcp/search"
 
 # Manifests read by hosts that cannot expand ${user_config.*}. Grok Build 1.0.77
 # picks the root plugin.json over .grok-plugin/plugin.json, so each one must
@@ -36,17 +37,18 @@ class ManifestTests(unittest.TestCase):
         self.assertTrue(manifest["userConfig"]["DESEARCH_API_KEY"]["sensitive"])
         self.assertTrue(manifest["userConfig"]["DESEARCH_API_KEY"]["required"])
 
-    def test_claude_mcp_uses_user_config_placeholder(self):
-        self.assertEqual(server(".mcp.json")["env"], {"DESEARCH_API_KEY": CLAUDE_KEY})
+    def test_claude_mcp_sends_user_config_key_to_hosted_server(self):
+        self.assertEqual(server(".mcp.json"), {"type": "http", "url": HOSTED_URL, "headers": {"Authorization": "Bearer " + CLAUDE_KEY}})
 
-    def test_shared_mcp_uses_env_placeholder(self):
-        self.assertEqual(server("mcp.json")["env"], {"DESEARCH_API_KEY": ENV_KEY})
+    def test_shared_mcp_sends_env_key_to_hosted_server(self):
+        self.assertEqual(server("mcp.json"), {"type": "http", "url": HOSTED_URL, "headers": {"Authorization": "Bearer " + ENV_KEY}})
         self.assertNotIn("user_config", (ROOT / "mcp.json").read_text(encoding="utf-8"))
 
-    def test_both_mcp_configs_launch_same_server(self):
-        claude, shared = server(".mcp.json"), server("mcp.json")
-        self.assertEqual(claude["command"], shared["command"])
-        self.assertEqual(claude["args"], shared["args"])
+    def test_no_local_server_package(self):
+        for rel in [".mcp.json", "mcp.json"]:
+            with self.subTest(config=rel):
+                self.assertNotIn("command", server(rel))
+                self.assertNotIn("npx", (ROOT / rel).read_text(encoding="utf-8"))
 
     def test_versions_match(self):
         versions = {rel: load(rel)["version"] for rel in ALL_MANIFESTS}

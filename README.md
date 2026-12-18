@@ -1,26 +1,25 @@
 # Desearch plugin
 
-Plugin bundle for Claude Code, Cursor, and Grok Build. It loads the npm package `desearch-mcp-server`. The tools call Desearch for AI search, X search, web search, the Search API, page extraction, X trends, public YouTube (videos, transcripts, comments, channels), Reddit, Threads, TikTok, Facebook, and Instagram data, People Search (finding people and creators on X, YouTube, LinkedIn, and TikTok), Company Search (finding companies, or enriching domains you have, with their public contacts and leaders), and Monitors (a search that reruns on a schedule and keeps only the new items that match). A free `balance` tool reads what the account can still spend. This repository is the plugin root. It does not publish the server.
+Plugin bundle for Claude Code, Cursor, and Grok Build. It connects to the hosted Desearch MCP server at `https://mcp.desearch.ai/mcp/search` and offers four things:
+
+- **Web Search**: `search-api`, the main web search on the Desearch index, and `search`.
+- **Extract**: `extract` and `fetch` read one public page as text, markdown, or HTML.
+- **People Search**: finds people and creators on X, YouTube, LinkedIn, and TikTok who match a plain language description, from their public posts, videos, and profiles, with tools to follow, pause, resume, cancel, list, and export a search.
+- **Company Search**: finds companies on the web that match a description, or reads domains you send (Company Enrich), with each company's public emails, phones, social profiles, and leaders, and tools to follow, pause, resume, cancel, and list a task.
+
+This repository is the plugin root. It does not contain the server.
 
 ## Requirements
 
-- Node.js 20.18.1 or newer (Node 22 is supported; Node 18 is not), so `npx` can start the server
 - A Desearch API key from [console.desearch.ai/api-keys](https://console.desearch.ai/api-keys)
 
-The MCP config launches `npx -y desearch-mcp-server@0.14.0` and passes `DESEARCH_API_KEY` into that process. The bundle does not contain a key.
-
-Claude Code asks for the key through `userConfig`. Cursor asks for it through plugin variables. To run the server yourself:
-
-```bash
-export DESEARCH_API_KEY="your-api-key"
-npx -y desearch-mcp-server@0.14.0
-```
+The MCP config sends the key to `https://mcp.desearch.ai/mcp/search` as `Authorization: Bearer <key>`. The bundle does not contain a key. A missing or wrong key gets `HTTP 401: Credential rejected` when a tool runs.
 
 ## Data flow and privacy
 
-Search queries, URLs, X/Twitter identifiers, YouTube, Reddit, Threads, TikTok, Facebook, and Instagram identifiers (video IDs, channel handles, subreddit names, usernames, post URLs), People Search descriptions, Company Search descriptions and domains, and monitor queries, criteria, and watched accounts, hashtags, and pages the user asks about are sent to the Desearch API (https://api.desearch.ai) using the user's own API key. Results return to the assistant. People Search results are public profile data (name, handle, bio, audience, public links, and contacts such as an email listed in a bio). Company Search results are public company data: what a company publishes on its own site, what web search returns, and public LinkedIn profiles of its leaders, including emails inferred from the company's address pattern (marked `source: inferred`). Desearch keeps both in the user's account for 30 days after a task ends. A monitor and the items it keeps are stored in the user's Desearch account, and it keeps running on its schedule after the conversation ends, until the user pauses or deletes it; after a delete its runs and items are no longer readable. When the user sets a webhook URL, Desearch sends the kept items to that URL as signed requests. The plugin itself stores nothing.
+Search queries, URLs, People Search descriptions, and Company Search descriptions and domains that the user asks about are sent to Desearch (`https://mcp.desearch.ai` and `https://api.desearch.ai`) with the user's own API key. Results return to the assistant. Web Search and Extract work on the open web and do not read or return pages of social networks. People Search results are public profile data (name, handle, bio, audience, public links, and contacts such as an email listed in a bio). Company Search results are public company data: what a company publishes on its own site, what web search returns, and public LinkedIn profiles of its leaders, including emails inferred from the company's address pattern (marked `source: inferred`). Desearch keeps both in the user's account for 30 days after a task ends. The plugin itself stores nothing.
 
-Most tools are billed per request. The `youtube`, `reddit`, and `threads` tools cost $2.07 per 1,000 requests, an empty page included; a 404, a 422, and a 5xx are free. The `tiktok`, `facebook`, and `instagram` tools cost $2.07 per 1,000 items returned. `people-search` is different: it starts a background search that reserves `count` people at the platform's per-person price and settles to the people it delivers. A search that finds no one is free. `company-search` and `company-enrich` work the same way per company: they reserve `count` companies (Company Search) or one company per domain (Company Enrich) and settle to the companies they deliver; a task that delivers none is free. A Company Search with a search budget (`max_cost_usd`) reserves the whole budget and also pays for its search effort, up to the budget, even when it finds few companies or none; the skill tells the agent to set a budget only when the user agreed to the amount. Status, results, task control, task lists, the profiles library, and `people-search-export` are free. Monitors are billed per run, not per call: creating, reading, changing, and deleting a monitor is free, and each run is billed when it ends for its searches, for AI screening ($0.05 per 1,000 new items screened), and for the summary when it is on. A monitor's first run is queued when it is created unless `run_now` is false, and it keeps billing each run until it is paused or deleted; `monitor-estimate` (free) gives the most one run and one month can cost. `balance` is free. A billed call reports what it charged as `cost_usd` and `usage_count`, in the result's `_meta` (for example `x-search` and `web-search`) or in the result body (`search-api`).
+Web Search and Extract are billed per request. A billed call reports what it charged as `cost_usd` and `usage_count`. `people-search` starts a background search that reserves `count` people at the platform's per person price and settles to the people it delivers; a search that finds no one is free. `company-search` and `company-enrich` work the same way per company: they reserve `count` companies (Company Search) or one company per domain (Company Enrich) and settle to the companies they deliver; a task that delivers none is free. A Company Search with a search budget (`max_cost_usd`) reserves the whole budget and also pays for its search effort, up to the budget, even when it finds few companies or none; the skill tells the agent to set a budget only when the user agreed to the amount. Status, results, task control, task lists, the profiles library, and `people-search-export` are free.
 
 - Desearch: https://desearch.ai
 - Privacy policy: https://www.desearch.ai/privacy
@@ -29,13 +28,11 @@ Most tools are billed per request. The `youtube`, `reddit`, and `threads` tools 
 
 Manifest: `.claude-plugin/plugin.json` ([plugin manifest](https://code.claude.com/docs/en/plugins-reference)).
 Marketplace: `.claude-plugin/marketplace.json` ([plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)).
-MCP config: `.mcp.json` at the plugin root ([MCP servers in plugins](https://code.claude.com/docs/en/plugins-reference#mcp-servers)).
+MCP config: `.mcp.json` at the plugin root ([MCP servers in plugins](https://code.claude.com/docs/en/plugins-reference#mcp-servers)), `type` `http`.
 
-`userConfig.DESEARCH_API_KEY` has `type` `string`, `sensitive` `true`, and `required` `true`. The title and description are `Desearch API key from https://console.desearch.ai`. Claude Code substitutes `${user_config.DESEARCH_API_KEY}` into the server `env` block ([User configuration](https://code.claude.com/docs/en/plugins-reference#user-configuration)). The Claude manifest schema has no logo field, so the logo is not listed there. Unrecognized manifest fields are warnings, and `claude plugin validate --strict` treats warnings as errors.
+`userConfig.DESEARCH_API_KEY` has `type` `string`, `sensitive` `true`, and `required` `true`. The title and description are `Desearch API key from https://console.desearch.ai`. Claude Code substitutes `${user_config.DESEARCH_API_KEY}` into the `Authorization` header in `.mcp.json` ([User configuration](https://code.claude.com/docs/en/plugins-reference#user-configuration)). The Claude manifest schema has no logo field, so the logo is not listed there.
 
-`.mcp.json` can stay separate from `plugin.json`. Docs allow either `.mcp.json` at the plugin root or an inline `mcpServers` object. This plugin keeps the Claude server in `.mcp.json`. The `env` value is not a shell command, so `${user_config.DESEARCH_API_KEY}` is allowed there. Shell-form hook commands, monitor commands, and MCP `headersHelper` reject that placeholder.
-
-Add the marketplace, then install the plugin. The in-app `/plugin install` prompts for the key:
+Add the marketplace, then install the plugin. The in app `/plugin install` prompts for the key:
 
 ```text
 /plugin marketplace add Desearch-ai/desearch-plugin
@@ -62,27 +59,17 @@ Manifest: `.cursor-plugin/plugin.json` ([Cursor plugins reference](https://curso
 Logo: `assets/logo.png`, referenced by the `logo` field ([Logos](https://cursor.com/docs/reference/plugins#logos)).
 MCP config: `mcp.json`, set with `"mcpServers": "./mcp.json"` so Cursor loads that file instead of `.mcp.json`.
 
-`mcp.json` sets `DESEARCH_API_KEY` from the plugin variable `${DESEARCH_API_KEY}`. The name is declared under `variables` in `.cursor-plugin/plugin.json`. Users set the value in the dashboard under Plugins, then Configure. Plugin config does not use shell `${env:...}` placeholders ([Variables](https://cursor.com/docs/reference/plugins#variables)).
-
-User and project `mcp.json` files use a different syntax. [Config interpolation](https://cursor.com/docs/mcp) (also published at https://cursor.com/docs/context/mcp) expands `${env:NAME}`, along with `${userHome}`, `${workspaceFolder}`, `${workspaceFolderBasename}`, `${pathSeparator}`, and `${/}`. cursor.directory reads `.mcp.json`. That file is the Claude Code config and uses `${user_config.DESEARCH_API_KEY}`, which Cursor does not expand. No single placeholder works for both hosts, so the configs are split. Cursor marketplace installs should follow `mcp.json`.
+`mcp.json` sets the `Authorization` header from the plugin variable `${DESEARCH_API_KEY}`. The name is declared under `variables` in `.cursor-plugin/plugin.json`. Users set the value in the dashboard under Plugins, then Configure ([Variables](https://cursor.com/docs/reference/plugins#variables)). `.mcp.json` is the Claude Code config and uses `${user_config.DESEARCH_API_KEY}`, which Cursor does not expand, so the configs are split.
 
 To try it locally, copy this repository to `~/.cursor/plugins/local/desearch`, then run Developer: Reload Window. Open Customize and confirm the Desearch skills and MCP server. Local plugin imports must be allowed.
 
 ## Skills
 
-`skills/desearch/SKILL.md` tells the agent which Desearch tool to call. It lists only the tools the server registers (52 in 0.14.0). `ai-search` covers X posts and web pages; for web-only search the skill points to `search-api`, which also takes `include_domains`, `exclude_domains`, and `summary`. `web-links-search` is deprecated in favor of `search-api`. `ai-search` `tools` uses the short ids `web`, `twitter`, `arxiv`, `wikipedia`, `hackernews`, and `reddit`. `youtube` is not accepted. The default is `web` and `twitter`.
+`skills/desearch/SKILL.md` tells the agent which Desearch tool to call: `search-api` or `search` for the web, `extract` or `fetch` for one page, and the People Search and Company Search skills for those jobs.
 
-`skills/desearch-people-search/SKILL.md` covers the seven People Search tools: `people-search` (billed), `people-search-status`, `people-search-pause`, `people-search-resume`, `people-search-cancel`, `people-search-tasks`, and `people-profiles`. It tells the agent to check the profiles library first, confirm the reservation with the user, send an `idempotency_key`, and poll status with the returned cursor. Prices and per-search minimums are listed in the skill.
+`skills/desearch-people-search/SKILL.md` covers the eight People Search tools: `people-search` (billed), `people-search-status`, `people-search-pause`, `people-search-resume`, `people-search-cancel`, `people-search-tasks`, `people-profiles`, and `people-search-export` (CSV or JSON Lines text, up to 1,000 rows). It tells the agent to check the profiles library first, confirm the reservation with the user, send an `idempotency_key`, and poll status with the returned cursor. The skill links https://desearch.ai/pricing for the price per person instead of copying it.
 
-`skills/desearch-company-search/SKILL.md` covers the seven Company Search tools: `company-search` and `company-enrich` (billed), `company-search-status`, `company-search-pause`, `company-search-resume`, `company-search-cancel`, and `company-search-tasks`. It tells the agent to check the user's earlier tasks first, confirm the reservation, send an `idempotency_key`, poll status with the returned cursor, and read every company once more after the task ends, because later stages fill companies in. It also covers the search budget (`max_cost_usd`, set only with the user's agreement to the amount), continuing a search that stopped early (`continue_from`), and checking only the companies a query names with their websites ("Restrict this search to Acme (acme.com.au)"). Prices and per-task minimums are listed in the skill.
-
-`skills/desearch-social/SKILL.md` covers the six social tools: `youtube`, `reddit`, `threads`, `tiktok`, `facebook`, and `instagram`. It gives each action's arguments and enums, the paging rule (send `next_cursor` back unchanged as `cursor` with the same action and target; Threads never pages), what each call costs, and when to call `transcript` instead of `video`.
-
-`skills/desearch-people-search/SKILL.md` also covers `people-search-export` (CSV or JSON Lines text, up to 1,000 rows).
-
-`skills/desearch-monitors/SKILL.md` covers the twelve Monitors tools: `monitor-create` and `monitor-trigger` (each starts a billed run), `monitor-estimate`, `monitor-list`, `monitor-get`, `monitor-update`, `monitor-delete`, `monitor-runs`, `monitor-run`, `monitor-items`, `monitor-webhook-test`, and `monitor-webhook-rotate-secret`. It tells the agent to check the user's monitors first, estimate the cost, confirm it with the user, create the monitor once, and read what it kept. It lists what each source needs (`instagram` and `facebook` read only watched accounts, hashtags, or pages), says that an update replaces the per-source options as a whole, that delete cannot be undone, and that a webhook URL must come from the user. Prices per run are listed in the skill.
-
-desearch-mcp-server 0.4.0 replaced `people-search-control` with `people-search-pause`, `people-search-resume`, and `people-search-cancel`, so the skills name those three tools.
+`skills/desearch-company-search/SKILL.md` covers the seven Company Search tools: `company-search` and `company-enrich` (billed), `company-search-status`, `company-search-pause`, `company-search-resume`, `company-search-cancel`, and `company-search-tasks`. It tells the agent to check the user's earlier tasks first, confirm the reservation, send an `idempotency_key`, poll status with the returned cursor, and read every company once more after the task ends, because later stages fill companies in. It also covers the search budget (`max_cost_usd`, set only with the user's agreement to the amount), continuing a search that stopped early (`continue_from`), and checking only the companies a query names with their websites. Prices and per task minimums are listed in the skill.
 
 ## Desearch Agents (plugins/desearch-agents)
 
@@ -101,18 +88,29 @@ The agent tools are on the hosted server only. `desearch-mcp-server` on npm does
 
 ## Grok Build
 
-Manifest: `.grok-plugin/plugin.json`. Grok Build 1.0.77 reads the root `plugin.json` before it, so both set the MCP config.
-MCP config: `mcp.json`, set with `"mcpServers": "./mcp.json"` in `plugin.json` and `.grok-plugin/plugin.json`. A string path replaces the default `.mcp.json` load, so Grok Build reads `${DESEARCH_API_KEY}` from `mcp.json` instead of `${user_config.DESEARCH_API_KEY}`. Without it in the root `plugin.json`, Grok Build 1.0.77 loads `.mcp.json` and the server gets the literal `${user_config.DESEARCH_API_KEY}`. `.claude-plugin/plugin.json` sets no `mcpServers`, so Claude Code keeps loading `.mcp.json`.
-Skills: `"skills": "./skills/desearch"`. That path points at the skill directory, and the default `skills/` scan still applies, so `skills/desearch-people-search`, `skills/desearch-company-search`, `skills/desearch-social`, and `skills/desearch-monitors` load too.
+Manifest: `.grok-plugin/plugin.json`. Grok Build reads the root `plugin.json` before it, so both set the MCP config.
+MCP config: `mcp.json`, set with `"mcpServers": "./mcp.json"` in `plugin.json` and `.grok-plugin/plugin.json`. A string path replaces the default `.mcp.json` load, so Grok Build reads `${DESEARCH_API_KEY}` from `mcp.json` instead of `${user_config.DESEARCH_API_KEY}`. `.claude-plugin/plugin.json` sets no `mcpServers`, so Claude Code keeps loading `.mcp.json`.
+Skills: `"skills": "./skills/desearch"`. That path points at the skill directory, and the default `skills/` scan still applies, so `skills/desearch-people-search` and `skills/desearch-company-search` load too.
 
-Export the key in your environment, then install:
+### Set the API key in Grok Build
+
+Grok Build has no key prompt for plugins. It reads `DESEARCH_API_KEY` from the shell that starts `grok` and puts it in the `Authorization` header of `mcp.json`. Grok Build expands `${VAR}` and `${VAR:-default}` in the server url and headers.
+
+1. Create a key at [console.desearch.ai/api-keys](https://console.desearch.ai/api-keys).
+2. Export it in the shell, then install the plugin and check the server:
 
 ```bash
-export DESEARCH_API_KEY=...
+export DESEARCH_API_KEY="your-api-key"
 grok plugin install Desearch-ai/desearch-plugin --trust
+grok mcp doctor
 ```
 
-Grok Build expands `${VAR}` and `${VAR:-default}` in the server command, args, env, url, and headers.
+`grok mcp doctor` lists `desearch (http: https://mcp.desearch.ai/mcp/search)` with `handshake OK` and `19 tools discovered`.
+
+3. To keep the key for new terminals, add the `export` line to your shell profile (for example `~/.zshrc`), then open a new terminal before you start `grok`.
+4. Start `grok` from that shell and ask for a web search. The agent calls `search-api`.
+
+`grok mcp doctor` reports the server healthy even without a key: when the variable is not set, Grok Build sends the text `${DESEARCH_API_KEY}` unchanged, and the server rejects it only when a tool runs. If a search answers `HTTP 401: Credential rejected`, the shell that started `grok` had no valid `DESEARCH_API_KEY`. Export the right key and start `grok` again. The key stays in your environment; the plugin files do not contain it.
 
 `marketplace/grok-marketplace-entry.json` is a draft catalog entry for [xai-org/plugin-marketplace](https://github.com/xai-org/plugin-marketplace). The entry points at `https://github.com/Desearch-ai/desearch-plugin.git`. Its `sha` stays at the current pin. After that pin matches the commit you want listed, the marketplace change is a pull request that adds this object to `.grok-plugin/marketplace.json`, then:
 
