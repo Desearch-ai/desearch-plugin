@@ -1,14 +1,18 @@
 {
   "name": "desearch",
-  "version": "0.7.0",
-  "description": "AI search, X search, web search, the Search API, page extraction, X trends, public YouTube, Reddit, Threads, TikTok, Facebook, and Instagram data, People Search for finding people and creators on X, YouTube, LinkedIn, and TikTok, Company Search for finding companies and their public contacts and leaders, and Monitors that rerun a search on a schedule and keep only the new matching items.",
+  "version": "0.8.0",
+  "description": "Web Search, Extract, People Search for finding people and creators on X, YouTube, LinkedIn, and TikTok from their public profiles, and Company Search for finding companies with their public contacts and leaders.",
   "author": {
     "name": "Desearch AI"
   },
   "homepage": "https://desearch.ai",
   "repository": "https://github.com/Desearch-ai/desearch-plugin",
   "license": "MIT",
-  "keywords": ["desearch", "search", "mcp"],
+  "keywords": [
+    "desearch",
+    "search",
+    "mcp"
+  ],
   "logo": "assets/logo.png",
   "mcpServers": "./mcp.json",
   "variables": {
@@ -20,6 +24,8 @@
         "description": "Desearch API key from https://console.desearch.ai"
       }
     },
-    "required": ["DESEARCH_API_KEY"]
+    "required": [
+      "DESEARCH_API_KEY"
+    ]
   }
 }

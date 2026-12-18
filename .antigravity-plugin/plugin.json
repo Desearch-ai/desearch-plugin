@@ -2,19 +2,19 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "desearch",
   "displayName": "Desearch",
-  "version": "0.7.0",
-  "description": "Search the web and public X posts, extract pages, and cite sources using hosted Desearch MCP.",
+  "version": "0.8.0",
+  "description": "Search the web, extract pages, and find people and companies with hosted Desearch MCP, with cited sources.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
     "Use Desearch to find the official MCP authorization specification. Summarize how clients discover authorization servers and cite the specification.",
     "Use Desearch to extract https://modelcontextprotocol.io/docs/getting-started/intro and summarize what MCP connects. Cite the page.",
-    "Find three public X posts about Model Context Protocol with Desearch. Link to each post and summarize what it says."
+    "Use Desearch to search the web for recent news about the Model Context Protocol. Summarize three results and link to each page."
   ],
   "author": {
     "name": "Desearch AI",
-    "url": "https://www.desearch.ai"
+    "url": "https://www.desearch.ai/?utm_source=antigravity&utm_medium=referral&utm_campaign=desearch-plugin"
   },
-  "homepage": "https://desearch.ai",
+  "homepage": "https://www.desearch.ai/?utm_source=antigravity&utm_medium=referral&utm_campaign=desearch-plugin",
   "repository": "https://github.com/Desearch-ai/desearch-plugin",
   "license": "MIT",
   "keywords": [

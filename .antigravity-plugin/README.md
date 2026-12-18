@@ -1,43 +1,53 @@
 # Desearch for Google Antigravity
 
-Search the web and public X posts, extract pages, and cite the results using hosted Desearch MCP.
+Search the web, read pages, and find people and companies with the hosted Desearch MCP server, and cite the sources in your answer.
 
-## Install the draft
+The plugin adds one MCP server, `desearch` at `https://mcp.desearch.ai/mcp`, and three skills:
 
-You need the [Antigravity CLI](https://antigravity.google/docs/cli/) with plugin support and `unzip` for the review archive. Desearch requests require an account and access to `https://mcp.desearch.ai/mcp`. See [Desearch pricing](https://desearch.ai/pricing).
+- `desearch`: picks the tool. `search-api` or `search` for the web, `extract` or `fetch` for one page.
+- `desearch-people-search`: finds people and creators on X, YouTube, LinkedIn, and TikTok who match a description.
+- `desearch-company-search`: finds companies that match a description, or reads domains you send, with their public contacts and leaders.
 
-From a clean directory containing the supplied `desearch-antigravity.zip`:
+Requests need a Desearch account. Web Search and Extract are billed per request; People Search and Company Search reserve credit for the results they deliver. See [Desearch pricing](https://www.desearch.ai/pricing?utm_source=antigravity&utm_medium=referral&utm_campaign=desearch-plugin).
+
+## Install from GitHub
+
+You need the [Antigravity CLI](https://antigravity.google/docs/cli/) with plugin support.
 
 ```sh
-mkdir desearch-antigravity
-unzip desearch-antigravity.zip -d desearch-antigravity
-agy plugin install ./desearch-antigravity
+agy plugin install https://github.com/Desearch-ai/desearch-plugin
 agy plugin list --json
 ```
 
-The plugin list should show Desearch enabled with one bundled MCP server and five skills.
+The plugin list shows `desearch` version 0.8.0, enabled, with the three skills above.
 
-## Check out a draft commit from GitHub
+## Install from an archive
 
-The [Antigravity draft branch](https://github.com/Desearch-ai/desearch-plugin/tree/feat/antigravity-plugin) is separate from the [plugin on main](https://github.com/Desearch-ai/desearch-plugin/tree/main). When the draft commit you want to test is available on GitHub, set `DESEARCH_PLUGIN_REVISION` to its full SHA:
+From a clone of this repository, build `desearch-antigravity.zip` with only the Antigravity files, then install the unpacked folder:
 
 ```sh
-git clone --no-checkout https://github.com/Desearch-ai/desearch-plugin.git
+git clone https://github.com/Desearch-ai/desearch-plugin.git
 cd desearch-plugin
-git checkout --detach "$DESEARCH_PLUGIN_REVISION"
-agy plugin install .
+mkdir -p ../desearch-antigravity/assets
+cp .antigravity-plugin/plugin.json .antigravity-plugin/README.md mcp_config.json LICENSE ../desearch-antigravity/
+cp assets/antigravity-logo.png ../desearch-antigravity/assets/
+cp -R skills ../desearch-antigravity/
+cd ..
+(cd desearch-antigravity && zip -qr ../desearch-antigravity.zip .)
+agy plugin validate --strict desearch-antigravity.zip
+agy plugin install ./desearch-antigravity
 agy plugin list --json
 ```
 
 ## Connect Desearch
 
-Browser sign-in, connection, and restart for Desearch are pending validation in Antigravity. The CLI's install message points to **Sign in** under `/plugin` when supported. Google's [MCP guide](https://antigravity.google/docs/mcp/) describes **Authenticate** and **Restart** under `/mcp`.
+The bundled server has no key in it. Google's [MCP guide](https://antigravity.google/docs/mcp/) describes **Authenticate** and **Restart** for a server under `/mcp` in the CLI. The Desearch server supports browser sign-in with dynamic client registration, so no client ID or secret is needed.
 
 ### Use an API key instead
 
-The [Desearch API key](https://console.desearch.ai/api-keys) path uses a separate Antigravity MCP registration. Two-origin discovery and live key authentication are pending validation. Uninstall the plugin before switching. This removes the five bundled skills until you reinstall it.
+You can connect with a [Desearch API key](https://console.desearch.ai/api-keys?utm_source=antigravity&utm_medium=referral&utm_campaign=desearch-plugin) through a separate MCP entry. Uninstall the plugin first, so that only one Desearch connection is active. This also removes the three skills until you install the plugin again.
 
-1. Exit running Antigravity CLI sessions for this profile. From a shell, uninstall the plugin and check that Desearch is absent from both lists. Resolve any other Desearch registration before continuing.
+1. Exit running Antigravity CLI sessions. From a shell, uninstall the plugin and check that Desearch is absent from both lists:
 
    ```sh
    agy plugin uninstall desearch
@@ -45,7 +55,7 @@ The [Desearch API key](https://console.desearch.ai/api-keys) path uses a separat
    agy mcp list
    ```
 
-2. In `~/.gemini/config/mcp_config.json`, add the following entry inside the existing `mcpServers` object. Use `{"mcpServers": {}}` as the starting file if it does not exist. Replace the placeholder in that file and restrict its permissions to your OS user.
+2. In `~/.gemini/config/mcp_config.json`, add this entry inside the `mcpServers` object. Start from `{"mcpServers": {}}` if the file does not exist. Replace the placeholder with your key and make the file readable only by your user.
 
    ```json
    "desearch-key": {
@@ -56,28 +66,27 @@ The [Desearch API key](https://console.desearch.ai/api-keys) path uses a separat
    }
    ```
 
-3. Open a new CLI session and check `/mcp` for the key-based Desearch connection.
+3. Open a new CLI session and check `/mcp` for the `desearch-key` connection.
 
-To restore the bundled connection and skills, exit the CLI and remove the key-based registration first:
+To go back to the bundled connection and skills, exit the CLI, remove the key entry, then install the plugin again:
 
 ```sh
 agy mcp remove desearch-key
 agy mcp list
+agy plugin install https://github.com/Desearch-ai/desearch-plugin
 ```
 
-After the key-based entry is gone, reinstall from the previously unpacked archive with `agy plugin install ./desearch-antigravity` and check the plugin list. Open a new CLI session before connecting.
-
-If calls fail, check which connection is enabled, reconnect or verify the key in the Desearch Console, and try again. Keep keys and sign-in codes out of prompts, tracked files, and support messages. See the [Antigravity MCP guide](https://antigravity.google/docs/mcp/) and the [Desearch MCP guide](https://www.desearch.ai/docs/guide/sdk/mcp).
+If calls fail, check which connection is enabled, sign in again or check the key in the [Desearch Console](https://console.desearch.ai/?utm_source=antigravity&utm_medium=referral&utm_campaign=desearch-plugin), and try again. Keep keys and sign-in codes out of prompts, tracked files, and support messages. See the [Desearch MCP guide](https://www.desearch.ai/docs/guide/sdk/mcp?utm_source=antigravity&utm_medium=referral&utm_campaign=desearch-plugin).
 
 ## Try a cited answer
 
-- Find the official [MCP authorization specification](https://modelcontextprotocol.io/specification/latest/basic/authorization). Explain how clients discover authorization servers and link to the supporting section.
+- Find the official [MCP authorization specification](https://modelcontextprotocol.io/specification/latest/basic/authorization). Explain how clients discover authorization servers and link to the section.
 - Extract the [MCP introduction](https://modelcontextprotocol.io/docs/getting-started/intro), summarize what MCP connects, and cite the page.
-- Find three public X posts about Model Context Protocol and link each summary to its original post.
+- Search the web for recent news about the Model Context Protocol, summarize three results, and link to each page.
 
 ## Validate a checkout
 
-With `jq` installed, run from the repository root:
+This repository also holds the Claude Code, Cursor, and Grok Build files, so `agy plugin validate --strict .` at the root reports three warnings for `.mcp.json`, `mcp.json`, and the shadowed root `plugin.json`. Google's [multi-tool check](https://antigravity.google/docs/build-plugins/#recommendations-for-ci) filters exactly those. With `jq` installed, run from the repository root:
 
 ```sh
 agy plugin validate --json . | jq -e '
@@ -85,11 +94,11 @@ agy plugin validate --json . | jq -e '
   [.findings[] | select(
     .severity == "error" or (
       .severity == "warning" and
-      (.file != ".mcp.json" and .file != "mcp.json") and
+      (.file != ".mcp.json" and .file != "mcp.json" and .file != "AGENTS.md") and
       (.file != "plugin.json" or $manifest == "plugin.json")
     )
   )] | length == 0
 '
 ```
 
-The [multi-tool validation check](https://antigravity.google/docs/build-plugins/#recommendations-for-ci) permits the warnings for the other hosts' MCP files and the shadowed root manifest.
+The archive above has only the Antigravity files and passes `--strict` with no findings.
