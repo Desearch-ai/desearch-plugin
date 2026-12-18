@@ -1,19 +1,19 @@
 # Desearch plugin
 
-Plugin bundle for Claude Code, Cursor, and Grok Build. It loads the npm package `desearch-mcp-server`. The tools call Desearch for AI search, X search, web search, the Search API, page extraction, X trends, public YouTube (videos, transcripts, comments, channels), Reddit, Threads, TikTok, Facebook, and Instagram data, People Search (finding people and creators on X, YouTube, LinkedIn, and TikTok), Company Search (finding companies, or enriching domains you have, with their public contacts and leaders), and Monitors (a search that reruns on a schedule and keeps only the new items that match). A free `balance` tool reads what the account can still spend. This repository is the plugin root. It does not publish the server.
+Plugin bundle for Claude Code, Cursor, and Grok Build. It loads the npm package `desearch-mcp-server`. The tools call Desearch for web search with the Search API, X search, page extraction, X trends, public YouTube (videos, transcripts, comments, channels), Reddit, Threads, TikTok, Facebook, and Instagram data, People Search (finding people and creators on X, YouTube, LinkedIn, and TikTok), Company Search (finding companies, or enriching domains you have, with their public contacts and leaders), and Monitors (a search that reruns on a schedule and keeps only the new items that match). A free `balance` tool reads what the account can still spend. This repository is the plugin root. It does not publish the server.
 
 ## Requirements
 
 - Node.js 20.18.1 or newer (Node 22 is supported; Node 18 is not), so `npx` can start the server
 - A Desearch API key from [console.desearch.ai/api-keys](https://console.desearch.ai/api-keys)
 
-The MCP config launches `npx -y desearch-mcp-server@0.14.0` and passes `DESEARCH_API_KEY` into that process. The bundle does not contain a key.
+The MCP config launches `npx -y desearch-mcp-server@0.15.0` and passes `DESEARCH_API_KEY` into that process. The bundle does not contain a key.
 
 Claude Code asks for the key through `userConfig`. Cursor asks for it through plugin variables. To run the server yourself:
 
 ```bash
 export DESEARCH_API_KEY="your-api-key"
-npx -y desearch-mcp-server@0.14.0
+npx -y desearch-mcp-server@0.15.0
 ```
 
 ## Data flow and privacy
@@ -70,7 +70,7 @@ To try it locally, copy this repository to `~/.cursor/plugins/local/desearch`, t
 
 ## Skills
 
-`skills/desearch/SKILL.md` tells the agent which Desearch tool to call. It lists only the tools the server registers (52 in 0.14.0). `ai-search` covers X posts and web pages; for web-only search the skill points to `search-api`, which also takes `include_domains`, `exclude_domains`, and `summary`. `web-links-search` is deprecated in favor of `search-api`. `ai-search` `tools` uses the short ids `web`, `twitter`, `arxiv`, `wikipedia`, `hackernews`, and `reddit`. `youtube` is not accepted. The default is `web` and `twitter`.
+`skills/desearch/SKILL.md` tells the agent which Desearch tool to call. It lists only the tools the server registers (52 in 0.15.0). For web search the skill points to `search-api`, which also takes `include_domains`, `exclude_domains`, and `summary`. For X posts it points to `x-search`. The server still registers `ai-search`, an older route; the skill tells the agent not to call it. `web-links-search` is deprecated in favor of `search-api`.
 
 `skills/desearch-people-search/SKILL.md` covers the seven People Search tools: `people-search` (billed), `people-search-status`, `people-search-pause`, `people-search-resume`, `people-search-cancel`, `people-search-tasks`, and `people-profiles`. It tells the agent to check the profiles library first, confirm the reservation with the user, send an `idempotency_key`, and poll status with the returned cursor. Prices and per-search minimums are listed in the skill.
 
@@ -105,12 +105,25 @@ Manifest: `.grok-plugin/plugin.json`. Grok Build 1.0.77 reads the root `plugin.j
 MCP config: `mcp.json`, set with `"mcpServers": "./mcp.json"` in `plugin.json` and `.grok-plugin/plugin.json`. A string path replaces the default `.mcp.json` load, so Grok Build reads `${DESEARCH_API_KEY}` from `mcp.json` instead of `${user_config.DESEARCH_API_KEY}`. Without it in the root `plugin.json`, Grok Build 1.0.77 loads `.mcp.json` and the server gets the literal `${user_config.DESEARCH_API_KEY}`. `.claude-plugin/plugin.json` sets no `mcpServers`, so Claude Code keeps loading `.mcp.json`.
 Skills: `"skills": "./skills/desearch"`. That path points at the skill directory, and the default `skills/` scan still applies, so `skills/desearch-people-search`, `skills/desearch-company-search`, `skills/desearch-social`, and `skills/desearch-monitors` load too.
 
-Export the key in your environment, then install:
+### Set the API key in Grok Build
+
+Grok Build has no key prompt for plugins. It reads `DESEARCH_API_KEY` from the shell that starts `grok` and passes it to the server through `mcp.json`.
+
+1. Create a key at [console.desearch.ai/api-keys](https://console.desearch.ai/api-keys).
+2. Export it in the shell, then install the plugin and check the server:
 
 ```bash
-export DESEARCH_API_KEY=...
+export DESEARCH_API_KEY="your-api-key"
 grok plugin install Desearch-ai/desearch-plugin --trust
+grok mcp doctor
 ```
+
+`grok mcp doctor` lists `desearch (stdio: npx -y desearch-mcp-server@0.15.0)` with `52 tools discovered`.
+
+3. To keep the key for new terminals, add the `export` line to your shell profile (for example `~/.zshrc`), then open a new terminal before you start `grok`.
+4. Start `grok` from that shell and ask for a web search or an X search. The agent calls `search-api` or `x-search`.
+
+`grok mcp doctor` reports the server healthy even without a key: when the variable is not set, Grok Build passes the text `${DESEARCH_API_KEY}` unchanged, and the API rejects it only when a tool runs. If a search answers `HTTP 403: Forbidden`, the shell that started `grok` had no `DESEARCH_API_KEY`; `HTTP 401: Invalid API key` means the key is wrong. Export the right key and start `grok` again. The key stays in your environment; the plugin files do not contain it.
 
 Grok Build expands `${VAR}` and `${VAR:-default}` in the server command, args, env, url, and headers.
 
