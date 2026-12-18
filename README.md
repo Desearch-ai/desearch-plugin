@@ -1,16 +1,16 @@
-# Desearch for Claude
+# Desearch for Claude Code
 
-Desearch for Claude connects to the hosted MCP service for AI search, X search, web search, page extraction, public social data, People Search, and Company Search. This folder is the self-contained Claude plugin; its four skills and runtime configuration are included here.
+Desearch, made by Desearch (https://desearch.ai), is the Claude Code plugin for the hosted Desearch MCP server. It gives Claude web search, X posts and trends, page reading, public YouTube, Reddit, Threads, TikTok, Facebook and Instagram data, People Search, Company Search and Monitors. This repository branch is the plugin itself: the manifest, the server entry and five skills.
 
 ## Requirements
 
-Claude uses the remote MCP endpoint `https://mcp.desearch.ai/mcp` and the host's OAuth sign-in flow. No Node.js, local MCP server, plugin API-key setting, or credential environment variable is required for Claude. The Desearch authorization page asks for a Desearch API key from [console.desearch.ai/api-keys](https://console.desearch.ai/api-keys) before granting OAuth access.
+Claude Code connects to `https://mcp.desearch.ai/mcp` over HTTPS and signs you in with your Desearch account. Nothing is installed or run on your machine: no Node.js, no Python, no local server, no API key setting and no environment variable.
 
 ## Data flow and privacy
 
-Search queries, URLs, X/Twitter identifiers, YouTube, Reddit, Threads, TikTok, Facebook, and Instagram identifiers (video IDs, channel handles, subreddit names, usernames, post URLs), People Search descriptions, and Company Search descriptions and domains the user asks about are sent to Desearch. Claude sends requests over HTTPS to `https://mcp.desearch.ai/mcp` using the host-managed OAuth authorization. Results return to the assistant. People Search results are public profile data (name, handle, bio, audience, public links, and contacts such as an email listed in a bio). Company Search results are public company data: what a company publishes on its own site, what web search returns, and public LinkedIn profiles of its leaders, including emails inferred from the company's address pattern (marked `source: inferred`). Desearch keeps both in the user's account for 30 days after a task ends. The plugin itself stores nothing.
+Search queries, URLs, X/Twitter identifiers, YouTube, Reddit, Threads, TikTok, Facebook, and Instagram identifiers (video IDs, channel handles, subreddit names, usernames, post URLs), People Search descriptions, Company Search descriptions and domains, and monitor queries, criteria, and watched accounts, hashtags, and pages the user asks about are sent over HTTPS to the hosted Desearch MCP server (https://mcp.desearch.ai/mcp) with the sign-in of the user's own Desearch account. Results return to the assistant. People Search results are public profile data (name, handle, bio, audience, public links, and contacts such as an email listed in a bio). Company Search results are public company data: what a company publishes on its own site, what web search returns, and public LinkedIn profiles of its leaders, including emails inferred from the company's address pattern (marked `source: inferred`). Desearch keeps both in the user's account for 30 days after a task ends. A monitor and the items it keeps are stored in the user's Desearch account, and it keeps running on its schedule after the conversation ends, until the user pauses or deletes it; after a delete its runs and items are no longer readable. When the user sets a webhook URL, Desearch sends the kept items to that URL as signed requests. The plugin itself stores nothing.
 
-Most tools are billed per request. The `youtube`, `reddit`, and `threads` tools cost $2.07 per 1,000 requests, an empty page included; a 404, a 422, and a 5xx are free. The `tiktok`, `facebook`, and `instagram` tools cost $2.07 per 1,000 items returned. `people-search` is different: it starts a background search that reserves `count` people at the platform's per-person price and settles to the people it delivers. A search that finds no one is free. `company-search` and `company-enrich` work the same way per company: they reserve `count` companies (Company Search) or one company per domain (Company Enrich) and settle to the companies they deliver; a task that delivers none is free. A Company Search with a search budget (`max_cost_usd`) reserves the whole budget and also pays for its search effort, up to the budget, even when it finds few companies or none; the skill tells the agent to set a budget only when the user agreed to the amount. Status, results, task control, task lists, the profiles library, and `people-search-export` are free.
+Most tools are billed per request. The `youtube`, `reddit`, and `threads` tools cost $2.07 per 1,000 requests, an empty page included; a 404, a 422, and a 5xx are free. The `tiktok`, `facebook`, and `instagram` tools cost $2.07 per 1,000 items returned. `people-search` is different: it starts a background search that reserves `count` people at the platform's per-person price and settles to the people it delivers. A search that finds no one is free. `company-search` and `company-enrich` work the same way per company: they reserve `count` companies (Company Search) or one company per domain (Company Enrich) and settle to the companies they deliver; a task that delivers none is free. A Company Search with a search budget (`max_cost_usd`) reserves the whole budget and also pays for its search effort, up to the budget, even when it finds few companies or none; the skill tells the agent to set a budget only when the user agreed to the amount. Status, results, task control, task lists, the profiles library, and `people-search-export` are free. Monitors are billed per run, not per call: creating, reading, changing, and deleting a monitor is free, and each run is billed when it ends for its searches, for AI screening ($0.05 per 1,000 new items screened), and for the summary when it is on. A monitor's first run is queued when it is created unless `run_now` is false, and it keeps billing each run until it is paused or deleted; `monitor-estimate` (free) gives the most one run and one month can cost. `balance` is free. A billed call reports what it charged as `cost_usd` and `usage_count`, in the result's `_meta` (for example `x-search` and `web-search`) or in the result body (`search-api`).
 
 - Desearch: https://desearch.ai
 - Privacy policy: https://www.desearch.ai/privacy
@@ -28,45 +28,31 @@ People Search and Company Search return named people's business contact channels
 ## Claude Code
 
 Manifest: `.claude-plugin/plugin.json` ([plugin manifest](https://code.claude.com/docs/en/plugins-reference)).
-Marketplace: `.claude-plugin/marketplace.json` in the repository root ([plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)).
-MCP config: `.mcp.json` at the plugin root ([MCP servers in plugins](https://code.claude.com/docs/en/plugins-reference#mcp-servers)).
+MCP config: `.mcp.json` ([MCP servers in plugins](https://code.claude.com/docs/en/plugins-reference#mcp-servers)).
 
-The default `.mcp.json` declares a Streamable HTTP server with `type: "http"` and `url: "https://mcp.desearch.ai/mcp"`. It has no local command, environment variables, static authorization header, or shell helper. Claude discovers the service's OAuth metadata and uses its authorization-code flow with PKCE. The host manages credentials and refresh; the plugin does not store tokens. See [remote MCP authentication](https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers).
+`.mcp.json` declares one Streamable HTTP server, `type: "http"` with `url: "https://mcp.desearch.ai/mcp"`. It has no command, no arguments, no environment variables and no static header. Claude Code finds the server's OAuth metadata and signs in with the authorization code flow and PKCE. Claude Code keeps and refreshes the sign-in; the plugin stores no key or token. See [remote MCP authentication](https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers).
 
-Add the marketplace, then install the plugin:
-
-```text
-/plugin marketplace add Desearch-ai/desearch-plugin
-/plugin install desearch@desearch
-```
-
-Run `/mcp`, select the plugin's Desearch server, and follow the authentication link to the Desearch authorization page. Enter your Desearch API key there and continue to authorize the connection. The service checks the key and keeps it on the server; it is not sent to the localhost callback. If the browser does not open, copy the link into your browser. Complete authorization before making a search. When authorization expires or is rejected, use `/mcp` to authenticate again. Enter the key only on the HTTPS Desearch authorization page. Do not paste it into a chat prompt, a repository file, or an environment variable for this Claude configuration.
-
-From the command line, install with `claude plugin install desearch@desearch`. The Claude plugin v0.5.1 no longer asks for `userConfig.DESEARCH_API_KEY`; an older local installation may still have that saved setting. Updating the plugin uses OAuth instead.
-
-From the repository root, load this package while you develop:
+Load the plugin from a copy of this branch:
 
 ```bash
-claude --plugin-dir ./plugins/desearch
+git clone --branch claude-plugin https://github.com/Desearch-ai/desearch-plugin.git
+claude --plugin-dir ./desearch-plugin
 ```
 
-Check the manifest:
+Check the manifest, from the folder of that copy:
 
 ```bash
-claude plugin validate ./plugins/desearch --strict
+claude plugin validate . --strict
 ```
+
+Then run `/mcp`, choose the Desearch server and open the sign-in link. The Desearch page asks you to continue with your Desearch account; after you agree, Claude Code is connected. If the browser does not open, copy the link into your browser. When the sign-in expires or is refused, run `/mcp` again.
 
 ## Skills
 
-`skills/desearch/SKILL.md` tells the agent which Desearch tool to call. It lists the 39 tools exposed by the hosted MCP service. `ai-search` `tools` uses the short ids `web`, `twitter`, `arxiv`, `wikipedia`, `hackernews`, and `reddit`. `youtube` is not accepted. The default is `web` and `twitter`.
+The server lists the tools as `tools/list` returns them. The skills describe the search, page, X, social, People Search, Company Search, Monitors and balance tools. The server also lists `ai-search`, an older route kept for existing users that this plugin does not use, and the `agent-*` tools of Desearch Agents, which have their own plugin.
 
-`skills/desearch-people-search/SKILL.md` covers the seven People Search tools: `people-search` (billed), `people-search-status`, `people-search-pause`, `people-search-resume`, `people-search-cancel`, `people-search-tasks`, and `people-profiles`. It tells the agent to check the profiles library first, confirm the reservation with the user, send an `idempotency_key`, and poll status with the returned cursor. Prices and per-search minimums are listed in the skill.
-
-`skills/desearch-company-search/SKILL.md` covers the seven Company Search tools: `company-search` and `company-enrich` (billed), `company-search-status`, `company-search-pause`, `company-search-resume`, `company-search-cancel`, and `company-search-tasks`. It tells the agent to check the user's earlier tasks first, confirm the reservation, send an `idempotency_key`, poll status with the returned cursor, and read every company once more after the task ends, because later stages fill companies in. It also covers the search budget (`max_cost_usd`, set only with the user's agreement to the amount), continuing a search that stopped early (`continue_from`), and checking only the companies a query names with their websites ("Restrict this search to Acme (acme.com.au)"). Prices and per-task minimums are listed in the skill.
-
-`skills/desearch-social/SKILL.md` covers the six social tools: `youtube`, `reddit`, `threads`, `tiktok`, `facebook`, and `instagram`. It gives each action's arguments and enums, the paging rule (send `next_cursor` back unchanged as `cursor` with the same action and target; Threads never pages), what each call costs, and when to call `transcript` instead of `video`.
-
-`skills/desearch-people-search/SKILL.md` also covers `people-search-export` (CSV or JSON Lines text, up to 1,000 rows).
-
-desearch-mcp-server 0.4.0 replaced `people-search-control` with `people-search-pause`, `people-search-resume`, and `people-search-cancel`, so the skills name those three tools.
-
+- `skills/desearch/SKILL.md` tells the agent which Desearch tool to call.
+- `skills/desearch-people-search/SKILL.md` covers People Search: `people-search` (billed), `people-search-status`, `people-search-pause`, `people-search-resume`, `people-search-cancel`, `people-search-tasks`, `people-profiles` and `people-search-export`.
+- `skills/desearch-company-search/SKILL.md` covers Company Search: `company-search` and `company-enrich` (billed), `company-search-status`, `company-search-pause`, `company-search-resume`, `company-search-cancel` and `company-search-tasks`.
+- `skills/desearch-social/SKILL.md` covers `youtube`, `reddit`, `threads`, `tiktok`, `facebook` and `instagram`.
+- `skills/desearch-monitors/SKILL.md` covers the twelve `monitor-*` tools and `balance`.
